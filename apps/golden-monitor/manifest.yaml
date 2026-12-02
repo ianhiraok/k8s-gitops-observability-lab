@@ -1,0 +1,67 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: golden-apps
+  labels:
+    environment: production
+    managed-by: argocd
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: golden-hardened-agent
+  namespace: golden-apps
+  labels:
+    app: golden-hardened-agent
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: golden-hardened-agent
+  template:
+    metadata:
+      labels:
+        app: golden-hardened-agent
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+      containers:
+        - name: agent
+          image: ghcr.io/ianhiraok/golden-ubuntu-hardened:latest
+          command: ["/bin/sh", "-c", "while true; do echo '[OK] Golden Agent ativo e monitorado'; sleep 30; done"]
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "150m"
+              memory: "128Mi"
+          livenessProbe:
+            exec:
+              command: ["id", "svc_runner"]
+            initialDelaySeconds: 5
+            periodSeconds: 15
+          readinessProbe:
+            exec:
+              command: ["cat", "/etc/issue.net"]
+            initialDelaySeconds: 3
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: golden-hardened-service
+  namespace: golden-apps
+  labels:
+    app: golden-hardened-agent
+spec:
+  selector:
+    app: golden-hardened-agent
+  ports:
+    - name: health
+      protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP
