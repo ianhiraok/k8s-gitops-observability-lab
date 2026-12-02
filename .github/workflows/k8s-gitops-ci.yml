@@ -2,9 +2,12 @@ name: Kubernetes GitOps & Observability CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
   pull_request:
-    branches: [ "main" ]
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
   k8s-gitops-e2e:
