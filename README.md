@@ -1,6 +1,6 @@
 # ☸️ Kubernetes GitOps & Observability Lab (Kind + ArgoCD + Prometheus/Grafana)
 
-[![Kubernetes GitOps & Observability CI](https://github.com/ianhiraok/k8s-gitops-observability-lab/actions/workflows/k8s-gitops-ci.yml/badge.svg?branch=main)](https://github.com/ianhiraok/k8s-gitops-observability-lab/actions/workflows/k8s-gitops-ci.yml)
+[![Kubernetes GitOps & Observability CI](https://github.com/ianhiraok/k8s-gitops-observability-lab/actions/workflows/k8s-gitops-ci.yml/badge.svg)](https://github.com/ianhiraok/k8s-gitops-observability-lab/actions/workflows/k8s-gitops-ci.yml)
 
 Laboratório automatizado de orquestração de contêineres, entrega contínua declarativa (**GitOps**) e **Observabilidade**, validado de ponta a ponta em um cluster Kubernetes multi-node efêmero (**Kind**) dentro do GitHub Actions.
 
